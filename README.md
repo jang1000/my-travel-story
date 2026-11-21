@@ -1,0 +1,58 @@
+# MY TRAVEL STORY
+
+사진과 생각을 모아 나만의 여행 에세이로 만드는 개인 여행 아카이브 MVP. Netlify 배포용 패키지입니다.
+
+## 기능
+- 여행 생성 및 여행별 아카이브
+- 사진·장소·날짜·생각·메모 저장
+- IndexedDB 기반 로컬 저장(같은 브라우저/기기에서 유지)
+- 여행별 타임라인
+- AI 여행 비서 채팅 및 Claude API 연결
+- 여행 기록을 바탕으로 에세이 초안 생성
+- 브라우저 인쇄 기능을 통한 PDF 저장
+- (0.2) 기록 수정·삭제, 여행 삭제, 백업 불러오기(복원)
+- (0.2) 사진 자동 압축(최대 1600px), 대화 기록 복원·맥락 유지, 에세이 소제목 렌더링·직접 다듬기·저장 초안 목록
+
+## Netlify 배포
+1. 이 폴더의 내용을 새 GitHub 저장소(예: `my-travel-story`)에 업로드합니다.
+2. Netlify에서 **Add new project → Import an existing project**를 선택합니다.
+3. GitHub를 연결하고 `my-travel-story` 저장소를 선택합니다.
+4. `netlify.toml`이 빌드 및 함수 경로를 설정하므로 Publish directory는 `.`로, Functions directory는 `netlify/functions`로 둡니다.
+5. Deploy를 실행합니다.
+
+## Claude AI 연결
+Netlify 사이트의 **Project configuration → Environment variables**에서 다음 변수를 추가한 뒤 재배포합니다.
+
+- `ANTHROPIC_API_KEY`: Anthropic API 키
+- `ANTHROPIC_MODEL` (선택): 사용할 Claude 모델. 기본값은 코드에 지정된 모델입니다.
+
+API 키를 코드나 GitHub 저장소에 넣지 마세요. Netlify 환경 변수로만 등록해야 합니다.
+
+## 데이터와 개인정보
+현재 버전은 사진과 여행 기록을 브라우저 IndexedDB에 저장합니다. 따라서 같은 브라우저·기기에서 이용해야 하며, 브라우저 데이터 삭제 시 기록이 사라질 수 있습니다. 중요한 기록은 별도로 백업해야 합니다. 다중 기기 동기화와 계정별 클라우드 저장은 다음 개발 단계(Supabase Auth + Database + Storage)입니다.
+
+AI 기능 사용 시 사용자가 보낸 질문과 선택된 여행 기록이 Anthropic API로 전송됩니다. 민감한 개인정보는 기록하지 않는 것을 권장합니다.
+
+
+## 0.3 변경
+- 한 기록에 사진 여러 장 첨부, 개별 제거, 클릭하면 확대 보기 (기존 단일 사진 기록과 호환)
+
+## 0.4 클라우드 저장 (Supabase)
+1. Supabase 프로젝트를 만들고 Authentication → URL Configuration에 배포 주소를 Site URL로 등록합니다.
+2. SQL Editor에서 실행:
+```sql
+insert into storage.buckets (id, name, public) values ('backups', 'backups', false) on conflict do nothing;
+create policy "own backups select" on storage.objects for select using (bucket_id = 'backups' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "own backups insert" on storage.objects for insert with check (bucket_id = 'backups' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "own backups update" on storage.objects for update using (bucket_id = 'backups' and (storage.foldername(name))[1] = auth.uid()::text);
+```
+3. Netlify 환경 변수에 `SUPABASE_URL`, `SUPABASE_ANON_KEY`(공개용 anon 키)를 등록하고 재배포합니다. service_role 키는 절대 넣지 마세요.
+4. 상단 ☁ 클라우드에서 이메일 로그인 후 저장/불러오기. 불러오기는 최신 수정 항목 기준 병합이며 삭제는 동기화되지 않습니다. 사진이 많으면 파일이 커지므로 Supabase 업로드 한도(무료 50MB)를 확인하세요.
+
+## 0.6 여행 계획서
+- 날짜별 일정(시간·장소·비용), 예산 대비 예상 비용 합계, 준비물 체크리스트, 인쇄/PDF, 계획서→여행 기록 시작
+- AI 켜짐: 일정·준비물 초안 제안(영업시간·가격은 직접 확인 필요) / 꺼짐: 기본 준비물만 채움
+- 계획서는 백업·클라우드 저장에도 포함됩니다.
+
+## 0.7 항공권·숙박 검색
+여행 계획서에서 여행지·날짜·인원을 Google Flights, Booking.com, Google 숙소 검색, Google 지도로 넘겨 검색합니다. API 키나 서버 설정은 필요 없으며, 가격·잔여석은 각 사이트에서 확인합니다. 항공권·숙소 메모는 계획서와 인쇄본에 포함됩니다.

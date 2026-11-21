@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f3ed" />
+  <meta name="description" content="사진과 생각을 모아 나만의 여행 에세이로 만드는 개인 여행 아카이브" />
+  <title>MY TRAVEL STORY — 나의 여행이 한 권의 책이 되는 곳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="MY TRAVEL STORY 홈">
+        <span class="brand-mark">m.</span>
+        <span><strong>MY TRAVEL</strong><small>STORY ARCHIVE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> 나의 서재</button>
+        <button class="nav-item" data-view="trips"><span class="nav-icon">⌖</span> 여행 아카이브</button>
+        <button class="nav-item" data-view="plan"><span class="nav-icon">☷</span> 여행 계획서</button>
+        <button class="nav-item" data-view="assistant"><span class="nav-icon">✳</span> AI 여행 비서</button>
+        <button class="nav-item" data-view="book"><span class="nav-icon">▤</span> 에세이 편집실</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card"><span class="storage-dot"></span><div><b>나의 기억 보관소</b><small>이 기기에 안전하게 저장</small></div></div>
+        <div class="sidebar-note">여행은 지나가도<br><em>이야기는 남습니다.</em></div>
+        <div class="version">PERSONAL EDITION · 0.7</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MY TRAVEL STORY</span><i>/</i><b id="crumb">나의 서재</b></div>
+        <div class="top-actions"><label class="ai-toggle" title="AI 기능 켜기/끄기"><input type="checkbox" id="aiToggle"><span class="ai-track"></span><b>AI</b></label><span class="save-status" id="saveStatus">● 자동 저장 준비됨</span><button class="backup-btn" id="backupBtn" title="여행 기록 백업">기록 백업 ↓</button><button class="backup-btn" id="restoreBtn" title="백업 파일 불러오기">백업 불러오기 ↑</button><input type="file" id="restoreFile" accept="application/json" hidden><button class="backup-btn" id="cloudBtn">☁ 클라우드</button><button class="avatar" title="개인 아카이브">나</button></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR LIFE, IN CHAPTERS</p><h1>여행의 순간을<br><em>나만의 이야기로.</em></h1><p class="intro">사진 한 장, 짧은 메모 하나부터 시작해 보세요.<br>흩어진 기억이 모여 당신만의 여행책이 됩니다.</p></div>
+          <div class="welcome-art"><div class="sun"></div><div class="art-hill hill-back"></div><div class="art-hill hill-front"></div><div class="art-caption">COLLECT MOMENTS<br>MAKE A STORY</div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">MY COLLECTION</p><h2>나의 여행</h2></div><button class="primary-btn" id="newTripBtn">＋ 새 여행 만들기</button></div>
+        <div class="stats-grid"><div class="stat-card"><span>TRIPS</span><b id="tripCount">0</b><small>기록한 여행</small></div><div class="stat-card"><span>MOMENTS</span><b id="entryCount">0</b><small>수집한 순간</small></div><div class="stat-card"><span>STORIES</span><b id="storyCount">0</b><small>작성한 이야기</small></div></div>
+        <div class="trip-grid" id="homeTripGrid"></div>
+        <div class="empty-state" id="homeEmpty"><div class="empty-icon">✳</div><h3>첫 번째 여행을 기록해 보세요.</h3><p>어디로 떠났는지, 무엇을 보았는지.<br>당신의 첫 번째 이야기를 기다리고 있어요.</p><button class="outline-btn" id="emptyNewTrip">여행 시작하기</button></div>
+        <div class="quote-strip"><span>“</span><p>우리가 여행에서 가져오는 것은 풍경만이 아니라,<br><em>그 풍경을 바라보던 그때의 나 자신이다.</em></p><small>— YOUR TRAVEL JOURNAL</small></div>
+      </section>
+
+      <section class="view" id="view-trips">
+        <div class="page-heading"><p class="eyebrow">TRAVEL ARCHIVE</p><h1>여행 아카이브</h1><p>장소와 날짜를 따라 기억을 다시 만나는 공간입니다.</p></div>
+        <div class="toolbar"><div class="search-wrap">⌕ <input id="tripSearch" placeholder="여행 이름이나 장소 검색" /></div><button class="primary-btn" id="tripsNewBtn">＋ 새 여행</button></div>
+        <div class="trip-grid" id="allTripGrid"></div><div class="empty-state compact" id="tripsEmpty"><h3>아직 저장된 여행이 없습니다.</h3><p>새 여행을 만들고 첫 기록을 남겨보세요.</p></div>
+      </section>
+
+      <section class="view" id="view-detail">
+        <button class="back-link" id="backToTrips">← 여행 목록</button>
+        <div class="detail-hero" id="detailHero"></div>
+        <div class="detail-toolbar"><div><p class="eyebrow">TRAVEL JOURNAL</p><h2 id="detailTitle">여행 기록</h2></div><div class="detail-actions"><button class="outline-btn danger" id="deleteTripBtn">여행 삭제</button><button class="primary-btn" id="addEntryBtn">＋ 순간 기록하기</button></div></div>
+        <div class="timeline" id="entryList"></div><div class="empty-state compact" id="entriesEmpty"><h3>이 여행의 첫 순간을 기록해 보세요.</h3><p>사진과 생각을 남기면 AI가 이야기를 정리해 드립니다.</p><button class="outline-btn" id="firstEntryBtn">첫 기록 남기기</button></div>
+      </section>
+
+      <section class="view" id="view-plan"><div class="page-heading"><p class="eyebrow">PLAN YOUR JOURNEY</p><h1>여행 계획서</h1><p>떠나기 전, 일정과 준비물을 한 장의 계획서로 정리합니다.</p></div><div class="toolbar"><select id="planSelect" class="plan-select"></select><button class="primary-btn" id="newPlanBtn">＋ 새 계획서</button></div><div id="planEditor"></div></section>
+
+      <section class="view" id="view-assistant">
+        <div class="page-heading"><p class="eyebrow">YOUR REFLECTIVE COMPANION</p><h1>AI 여행 비서</h1><p>AI가 대신 기억을 만들어내지 않습니다. 질문을 통해 당신의 기억을 꺼내고, 당신의 말로 이야기를 만듭니다.</p></div>
+        <div class="assistant-layout"><div class="assistant-main"><div class="assistant-top"><div class="assistant-avatar">✳</div><div><b>기억을 깨우는 대화</b><small>당신의 기록을 바탕으로 함께 생각합니다.</small></div><span class="online-dot">● 준비됨</span></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble ai"><small>TRAVEL COMPANION</small>안녕하세요. 어떤 여행의 기억을 함께 들여다볼까요?<br><br>여행을 선택하거나, 기억나는 장면을 편하게 이야기해 주세요. 사진이나 짧은 메모에서 시작해도 좋습니다.</div></div><form class="chat-form" id="chatForm"><textarea id="chatInput" rows="2" placeholder="그날의 장면이나 떠오르는 생각을 적어보세요..."></textarea><button type="button" class="voice-btn chat-voice" data-dictation="chatInput">🎙</button><button class="send-btn" aria-label="메시지 보내기">↑</button></form><div class="chat-hint">AI가 만든 문장은 초안입니다. 실제 경험과 다른 내용은 언제든 수정하세요.</div></div><aside class="assistant-side"><p class="eyebrow">A LITTLE PROMPT</p><h3>기억을 여는 질문</h3><button class="prompt-card" data-prompt="이번 여행에서 가장 오래 기억에 남을 것 같은 장면은 무엇인가요?">이번 여행에서 가장 오래 기억에 남을 장면은?</button><button class="prompt-card" data-prompt="그 장소에 도착했을 때 가장 먼저 느낀 감정은 무엇이었나요?">그 장소에 도착했을 때 가장 먼저 느낀 감정은?</button><button class="prompt-card" data-prompt="여행을 떠나기 전의 나와 돌아온 지금의 나는 무엇이 달라졌나요?">여행 전과 지금, 달라진 점이 있나요?</button><div class="privacy-note">🔒 대화 내용은 이 기기에 저장됩니다. AI 연결 시 입력 내용이 AI 제공업체로 전송될 수 있습니다.</div></aside></div>
+      </section>
+
+      <section class="view" id="view-book">
+        <div class="page-heading"><p class="eyebrow">FROM MEMORIES TO A BOOK</p><h1>에세이 편집실</h1><p>여행의 조각들을 한 편의 이야기로 엮어보세요.</p></div>
+        <div class="book-workspace"><div class="book-controls"><label>어떤 여행을 책으로 만들까요?<select id="bookTripSelect"><option value="">여행 선택</option></select></label><label>책의 분위기<select id="bookTone"><option value="담백하고 사려 깊은 문체">담백하고 사려 깊은 문체</option><option value="감각적이고 서정적인 문체">감각적이고 서정적인 문체</option><option value="솔직하고 일기 같은 문체">솔직하고 일기 같은 문체</option><option value="사유가 깊은 에세이 문체">사유가 깊은 에세이 문체</option></select></label><label>책의 제목<input id="bookTitle" placeholder="예: 바다가 내게 말을 걸던 날" /></label><button class="primary-btn wide" id="generateBookBtn">✳ 여행 에세이 초안 만들기</button><p class="small-muted">저장된 사진 설명, 메모, AI 대화를 바탕으로 초안을 만듭니다. 기록이 많을수록 더 풍성한 글이 됩니다.</p></div><div class="book-preview"><div class="book-paper" id="bookPaper"><div class="paper-kicker">A PERSONAL TRAVEL ESSAY</div><h2>아직 쓰이지 않은<br><em>당신의 여행 이야기</em></h2><div class="paper-rule"></div><p>여행을 선택하고 에세이 초안을 만들어 보세요.</p><div class="paper-footer">MY TRAVEL STORY · PERSONAL EDITION</div></div></div></div>
+        <div class="book-actions" id="bookActions" hidden><button class="outline-btn" id="editStoryBtn">직접 다듬기</button><button class="outline-btn" id="saveStoryBtn">초안 저장</button><button class="primary-btn" id="printBookBtn">인쇄 / PDF로 저장</button></div>
+        <div class="saved-stories" id="savedStories"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="tripDialog" class="modal"><form id="tripForm" method="dialog"><button type="button" class="modal-close" data-close="tripDialog">×</button><p class="eyebrow">NEW JOURNEY</p><h2>새로운 여행을 시작합니다.</h2><label>여행 이름<input name="title" required placeholder="예: 제주, 바람을 따라 걷다" /></label><div class="form-row"><label>여행지<input name="destination" placeholder="예: 제주도" /></label><label>시작 날짜<input name="startDate" type="date" /></label></div><label>여행에 대한 한 줄 기대<input name="description" placeholder="이번 여행에서 무엇을 만나고 싶나요?" /></label><button class="primary-btn wide" type="submit">여행 기록 시작하기</button></form></dialog>
+
+  <dialog id="entryDialog" class="modal"><form id="entryForm" method="dialog"><button type="button" class="modal-close" data-close="entryDialog">×</button><p class="eyebrow">SAVE A MOMENT</p><h2>그 순간을 기록합니다.</h2><label>기록 제목<input name="title" placeholder="예: 파도 소리에 마음을 맡기다" /></label><div class="form-row"><label>장소<input name="place" placeholder="어디에서였나요?" /></label><label>날짜<input name="date" type="date" /></label></div><label class="upload-zone" for="entryPhoto"><span class="upload-icon">＋</span><b>사진 추가하기 (여러 장 가능)</b><small>선택한 사진은 자동으로 압축되어 이 기기에 저장됩니다.</small><input id="entryPhoto" name="photo" type="file" accept="image/*" multiple /></label><div id="photoPreview" class="photo-preview"></div><label>그때의 생각과 느낌<textarea id="entryThoughts" name="thoughts" rows="4" placeholder="무엇을 보았나요? 어떤 생각이 들었나요? 그 순간의 감정을 편하게 적어보세요."></textarea><button type="button" class="voice-btn" data-dictation="entryThoughts">🎙 음성으로 생각 기록하기</button></label><label>더 남기고 싶은 메모<textarea name="memo" rows="2" placeholder="작은 디테일이나 기억하고 싶은 문장"></textarea></label><button class="primary-btn wide" type="submit">이 순간 저장하기</button></form></dialog>
+
+  <dialog id="storyDialog" class="modal"><form id="storyForm" method="dialog"><button type="button" class="modal-close" data-close="storyDialog">×</button><p class="eyebrow">EDIT YOUR STORY</p><h2>기록을 다듬어 봅니다.</h2><label>이야기 제목<input name="title" /></label><label>에세이 초안<textarea name="body" rows="12"></textarea></label><button class="primary-btn wide" type="submit">이야기 저장하기</button></form></dialog>
+  <dialog id="lightbox" class="modal lightbox"><img id="lightboxImg" alt="확대한 사진"></dialog>
+  <dialog id="cloudDialog" class="modal"><div class="cloud-box"><button type="button" class="modal-close" data-close="cloudDialog">×</button><p class="eyebrow">CLOUD SYNC</p><h2>여러 기기에서 이어 쓰기</h2><p class="small-muted" id="cloudState"></p><div id="cloudLoginBox" hidden><label>이메일<input id="cloudEmail" type="email" placeholder="you@example.com"></label><button class="primary-btn wide" id="cloudLoginBtn">로그인 링크 받기</button></div><div id="cloudActions" hidden><button class="primary-btn wide" id="cloudUpBtn">클라우드에 저장 ↑</button><button class="outline-btn wide" id="cloudDownBtn">클라우드에서 불러오기 ↓</button><button class="outline-btn wide" id="cloudLogoutBtn">로그아웃</button></div></div></dialog>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
