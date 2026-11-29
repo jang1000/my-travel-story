@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
   <div class="app-shell">
@@ -22,6 +23,7 @@
       <nav class="main-nav">
         <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> 나의 서재</button>
         <button class="nav-item" data-view="trips"><span class="nav-icon">⌖</span> 여행 아카이브</button>
+        <button class="nav-item" data-view="map"><span class="nav-icon">⌖</span> 나의 지도</button>
         <button class="nav-item" data-view="plan"><span class="nav-icon">☷</span> 여행 계획서</button>
         <button class="nav-item" data-view="assistant"><span class="nav-icon">✳</span> AI 여행 비서</button>
         <button class="nav-item" data-view="book"><span class="nav-icon">▤</span> 에세이 편집실</button>
@@ -29,7 +31,7 @@
       <div class="sidebar-bottom">
         <div class="storage-card"><span class="storage-dot"></span><div><b>나의 기억 보관소</b><small>이 기기에 안전하게 저장</small></div></div>
         <div class="sidebar-note">여행은 지나가도<br><em>이야기는 남습니다.</em></div>
-        <div class="version">PERSONAL EDITION · 0.7</div>
+        <div class="version">PERSONAL EDITION · 0.8</div>
       </div>
     </aside>
 
@@ -64,6 +66,8 @@
         <div class="timeline" id="entryList"></div><div class="empty-state compact" id="entriesEmpty"><h3>이 여행의 첫 순간을 기록해 보세요.</h3><p>사진과 생각을 남기면 AI가 이야기를 정리해 드립니다.</p><button class="outline-btn" id="firstEntryBtn">첫 기록 남기기</button></div>
       </section>
 
+      <section class="view" id="view-map"><div class="page-heading"><p class="eyebrow">MY MAP</p><h1>내가 간 곳</h1><p>순간 기록에 적은 장소를 지도에 표시합니다.</p></div><div class="toolbar"><select id="mapTrip" class="plan-select"></select><label class="map-route"><input type="checkbox" id="mapRoute" checked> 이동 경로 선</label></div><div id="mapBox"></div><p class="small-muted" id="mapNote"></p><div id="mapMissing"></div></section>
+
       <section class="view" id="view-plan"><div class="page-heading"><p class="eyebrow">PLAN YOUR JOURNEY</p><h1>여행 계획서</h1><p>떠나기 전, 일정과 준비물을 한 장의 계획서로 정리합니다.</p></div><div class="toolbar"><select id="planSelect" class="plan-select"></select><button class="primary-btn" id="newPlanBtn">＋ 새 계획서</button></div><div id="planEditor"></div></section>
 
       <section class="view" id="view-assistant">
@@ -88,6 +92,7 @@
   <dialog id="lightbox" class="modal lightbox"><img id="lightboxImg" alt="확대한 사진"></dialog>
   <dialog id="cloudDialog" class="modal"><div class="cloud-box"><button type="button" class="modal-close" data-close="cloudDialog">×</button><p class="eyebrow">CLOUD SYNC</p><h2>여러 기기에서 이어 쓰기</h2><p class="small-muted" id="cloudState"></p><div id="cloudLoginBox" hidden><label>이메일<input id="cloudEmail" type="email" placeholder="you@example.com"></label><button class="primary-btn wide" id="cloudLoginBtn">로그인 링크 받기</button></div><div id="cloudActions" hidden><button class="primary-btn wide" id="cloudUpBtn">클라우드에 저장 ↑</button><button class="outline-btn wide" id="cloudDownBtn">클라우드에서 불러오기 ↓</button><button class="outline-btn wide" id="cloudLogoutBtn">로그아웃</button></div></div></dialog>
   <div class="toast" id="toast"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="/app.js"></script>
 </body>

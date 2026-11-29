@@ -56,3 +56,6 @@ create policy "own backups update" on storage.objects for update using (bucket_i
 
 ## 0.7 항공권·숙박 검색
 여행 계획서에서 여행지·날짜·인원을 Google Flights, Booking.com, Google 숙소 검색, Google 지도로 넘겨 검색합니다. API 키나 서버 설정은 필요 없으며, 가격·잔여석은 각 사이트에서 확인합니다. 항공권·숙소 메모는 계획서와 인쇄본에 포함됩니다.
+
+## 0.8 나의 지도
+순간 기록의 '장소'를 지도에 표시합니다(Leaflet + OpenStreetMap, API 키 불필요). 처음 보는 장소는 Nominatim으로 위치를 찾아 기록에 저장하므로 이후에는 즉시 표시됩니다. 못 찾은 장소는 칩을 누르고 지도를 클릭해 직접 지정합니다. 여행별 필터와 날짜순 이동 경로 선을 지원합니다. 장소 이름이 OpenStreetMap 서버로 전송되며, 사진 등 다른 데이터는 전송되지 않습니다.
