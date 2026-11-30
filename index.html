@@ -31,7 +31,7 @@
       <div class="sidebar-bottom">
         <div class="storage-card"><span class="storage-dot"></span><div><b>나의 기억 보관소</b><small>이 기기에 안전하게 저장</small></div></div>
         <div class="sidebar-note">여행은 지나가도<br><em>이야기는 남습니다.</em></div>
-        <div class="version">PERSONAL EDITION · 0.8</div>
+        <div class="version">PERSONAL EDITION · 0.9</div>
       </div>
     </aside>
 
@@ -90,7 +90,7 @@
 
   <dialog id="storyDialog" class="modal"><form id="storyForm" method="dialog"><button type="button" class="modal-close" data-close="storyDialog">×</button><p class="eyebrow">EDIT YOUR STORY</p><h2>기록을 다듬어 봅니다.</h2><label>이야기 제목<input name="title" /></label><label>에세이 초안<textarea name="body" rows="12"></textarea></label><button class="primary-btn wide" type="submit">이야기 저장하기</button></form></dialog>
   <dialog id="lightbox" class="modal lightbox"><img id="lightboxImg" alt="확대한 사진"></dialog>
-  <dialog id="cloudDialog" class="modal"><div class="cloud-box"><button type="button" class="modal-close" data-close="cloudDialog">×</button><p class="eyebrow">CLOUD SYNC</p><h2>여러 기기에서 이어 쓰기</h2><p class="small-muted" id="cloudState"></p><div id="cloudLoginBox" hidden><label>이메일<input id="cloudEmail" type="email" placeholder="you@example.com"></label><button class="primary-btn wide" id="cloudLoginBtn">로그인 링크 받기</button></div><div id="cloudActions" hidden><button class="primary-btn wide" id="cloudUpBtn">클라우드에 저장 ↑</button><button class="outline-btn wide" id="cloudDownBtn">클라우드에서 불러오기 ↓</button><button class="outline-btn wide" id="cloudLogoutBtn">로그아웃</button></div></div></dialog>
+  <dialog id="cloudDialog" class="modal"><div class="cloud-box"><button type="button" class="modal-close" data-close="cloudDialog">×</button><p class="eyebrow">CLOUD SYNC</p><h2>여러 기기에서 이어 쓰기</h2><p class="small-muted" id="cloudState"></p><div id="cloudLoginBox" hidden><label>이메일<input id="cloudEmail" type="email" placeholder="you@example.com"></label><label>비밀번호 (6자 이상)<input id="cloudPw" type="password" autocomplete="current-password"></label><button class="primary-btn wide" id="cloudPwLogin">로그인</button><button class="outline-btn wide" id="cloudSignUp">처음이면 회원가입</button><button class="outline-btn wide" id="cloudLoginBtn">이메일 링크로 로그인</button></div><div id="cloudActions" hidden><button class="primary-btn wide" id="cloudUpBtn">클라우드에 저장 ↑</button><button class="outline-btn wide" id="cloudDownBtn">클라우드에서 불러오기 ↓</button><button class="outline-btn wide" id="cloudLogoutBtn">로그아웃</button></div></div></dialog>
   <div class="toast" id="toast"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
